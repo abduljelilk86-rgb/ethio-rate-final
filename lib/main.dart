@@ -22,15 +22,15 @@ class _EthioSuperAppState extends State<EthioSuperApp> {
   BannerAd? _bannerAd;
   InterstitialAd? _interstitialAd;
   
-  // Data values
   double usdToEtb = 115.60;
   String fuelPrice = "110.00 ETB";
   String goldPrice = "6,500 ETB/Gram";
   String cementPrice = "2,000 ETB/Bag";
   bool isLoading = true;
 
-  final String bannerId = 'ca-app-pub-2189629238123101/2629894385;
-  final String interId = 'ca-app-pub-2189629238123101/4537872425;
+  // 🔴 REPLACE THESE WITH YOUR REAL ADMOB IDs
+  final String bannerId = 'ca-app-pub-2189629238123101/2629894385';
+  final String interId = 'ca-app-pub-2189629238123101/4537872425';
 
   @override
   void initState() {
@@ -55,7 +55,6 @@ class _EthioSuperAppState extends State<EthioSuperApp> {
   }
 
   void _loadAds() {
-    // Load Banner
     _bannerAd = BannerAd(
       adUnitId: bannerId,
       request: const AdRequest(),
@@ -63,7 +62,6 @@ class _EthioSuperAppState extends State<EthioSuperApp> {
       listener: BannerAdListener(onAdLoaded: (_) => setState(() {})),
     )..load();
 
-    // Load Interstitial
     InterstitialAd.load(
       adUnitId: interId,
       request: const AdRequest(),
@@ -77,7 +75,7 @@ class _EthioSuperAppState extends State<EthioSuperApp> {
   void _showInterstitial() {
     if (_interstitialAd != null) {
       _interstitialAd!.show();
-      _loadAds(); // Reload for next time
+      _loadAds(); 
     }
   }
 
@@ -95,7 +93,7 @@ class _EthioSuperAppState extends State<EthioSuperApp> {
             icon: const Icon(Icons.refresh, color: Colors.blue),
             onPressed: () {
               _fetchExchangeRate();
-              _showInterstitial(); // Show ad on refresh
+              _showInterstitial();
             },
           )
         ],
@@ -159,3 +157,15 @@ class _EthioSuperAppState extends State<EthioSuperApp> {
     );
   }
 }
+አሁኑኑ ምን ታደርጋለህ?
+GitHub ላይ ethio-rate-final/lib/main.dart ውስጥ ግባ።
+
+የእርሳስ ምልክቷን (Edit) ነክተህ የድሮውን አጥፋና ይህንን አዲሱን ለጥፍ።
+
+ቁጥሮችህን አስተካክልና "Commit changes..." በለው።
+
+ከላይ "Actions" የሚለውን ተጫን፤ አዲስ "Build" ይጀምራል።
+
+ሲያልቅ (አረንጓዴ ራይት ሲሆን) አዲሱን APK አውርደህ ጫነው።
+
+አዲሱን ኮድ ለጥፈህ ጨረስክ? Commit ካደረግክ በኋላ አክሽን (Actions) መሽከርከር መጀመሩን አረጋግጥልኝ። ይህኛው APK ሲወርድ አፑ ሙሉ በሙሉ ተጠናቀቀ ማለት ነው!
